@@ -32,6 +32,13 @@ async function run() {
     const db = client.db("SportDemo");
     const sportCollection = db.collection('SportCollection');
 
+    // delte korar jonne eibabe api call korte hbe.
+    app.delete("/sports/:id", async(req, res) => {
+      const {id} = req.params
+      const result = await sportCollection.deleteOne({ _id : new ObjectId(id)})
+      res.send(result)
+    })
+
     //Edit korara jonne. first appi call kore data ke body theke ante hbe. then updated korte hbe.
     app.patch("/sports/:id", async (req, res) => {
       const {id} = req.params
