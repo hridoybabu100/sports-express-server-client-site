@@ -32,6 +32,17 @@ async function run() {
     const db = client.db("SportDemo");
     const sportCollection = db.collection('SportCollection');
 
+    //Edit korara jonne. first appi call kore data ke body theke ante hbe. then updated korte hbe.
+    app.patch("/sports/:id", async (req, res) => {
+      const {id} = req.params
+      const updateData = req.body
+      const result = await sportCollection.updateOne(
+        {_id : new ObjectId(id)},
+        {$set : updateData}
+      )
+      res.send(result)
+    })
+
     // details dekhar jonne get korte hbe obbossoi. tobe detils e objcet id use korte hbe.
     app.get("/sports/:id", async(req, res) => {
       const {id} = req.params
