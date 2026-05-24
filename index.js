@@ -31,6 +31,16 @@ async function run() {
     await client.connect();
     const db = client.db("SportDemo");
     const sportCollection = db.collection('SportCollection');
+    const purchaseCollection = db.collection("Purchase");
+
+
+    // jehetu purchase button theke click kore data ta pathabo tai post methosd use korte hbe.purchase button e new data create kora hoiche tai new collection create korechi.
+    app.post("/purchase", async(req, res) => {
+      const purchaseData = req.body;
+      const result = await purchaseCollection.insertOne(purchaseData);
+      res.send(purchaseData);
+      
+    })
 
     // delte korar jonne eibabe api call korte hbe.
     app.delete("/sports/:id", async(req, res) => {
