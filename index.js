@@ -42,6 +42,15 @@ async function run() {
       
     })
 
+    //purchase data gula dekhanur jonne get method use korte hbe. post korar por ekhn api create kore purchase route e dekhanur jonne api banate hbe.
+
+    app.get("/purchase/:userId", async (req, res) => {
+      const {userId} = req.params;
+      const result = await purchaseCollection.find({userId}).toArray();
+      res.send(result);
+
+    })
+
     // delte korar jonne eibabe api call korte hbe.
     app.delete("/sports/:id", async(req, res) => {
       const {id} = req.params
